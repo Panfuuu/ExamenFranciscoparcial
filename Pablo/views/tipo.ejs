@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tipo <%= tipoActual %> - Pokedex</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+  <%- include("partials/header") %>
+    <main>
+      <section class="boxed">
+        <h2>Tipo <%= tipoActual %>
+        </h2>
+        <div class="inner">
+          <% pokemons.forEach(p=> { %>
+            <a href="/pokemon/<%= p.id %>">
+              <div class="card">
+                <img src="<%= p.imagen %>" alt="<%= p.nombre %>">
+                <p class="poke-number">#<%= p.id %>
+                </p>
+                <h3 class="poke-name">
+                  <%= p.nombre %>
+                </h3>
+                <div>
+                  <% if (p.types) { %>
+                    <% p.types.forEach(t=> { %>
+                      <span class="category">
+                        <%= t %>
+                      </span>
+                      <% }) %>
+                        <% } %>
+                </div>
+              </div>
+            </a>
+            <% }) %>
+
+        </div>
+        <p><a href="/">Volver a la Pokedex</a></p>
+      </section>
+    </main>
+    <%- include("partials/footer") %>
+</body>
+
+</html>

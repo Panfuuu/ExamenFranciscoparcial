@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= pokemon.nombre %> - Pokedex</title>
+  <link rel="stylesheet" href="/stylesheets/normalize.css">
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include("partials/header") %>
+
+  <main>
+    <section class="boxed">
+      <h2><%= pokemon.nombre %></h2>
+      <p><%= pokemon.numero %></p>
+      <% if (pokemon.tipo && Array.isArray(pokemon.tipo)) { %>
+        <p><%= pokemon.tipo.join(", ") %></p>
+      <% } %>
+
+      <img src="<%= pokemon.imagen %>" alt="<%= pokemon.nombre %>">
+
+      <div class="descripcion">
+        <%- pokemon.descripcion %>
+      </div>
+
+      <p><a href="/">Volver a la Pokedex</a></p>
+    </section>
+  </main>
+
+  <%- include("partials/footer") %>
+</body>
+</html>
+
